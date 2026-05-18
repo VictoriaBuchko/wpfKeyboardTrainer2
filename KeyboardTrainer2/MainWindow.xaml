@@ -1,0 +1,165 @@
+﻿<Window x:Class="KeyboardTrainer2.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Keyboard Trainer" Height="480" Width="900"
+        ResizeMode="NoResize">
+    <Window.Resources>
+        <Style x:Key="KeyStyle" TargetType="Button">
+            <Setter Property="Margin" Value="3"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Background" Value="#E0E0E0"/>
+            <Setter Property="BorderBrush" Value="#999"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="Height" Value="55"/>
+            <Setter Property="Width" Value="55"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="WideKeyStyle" TargetType="Button" BasedOn="{StaticResource KeyStyle}">
+            <Setter Property="Width" Value="Auto"/>
+        </Style>
+        <SolidColorBrush x:Key="PinkKey" Color="#F48FB1"/>
+        <SolidColorBrush x:Key="YellowKey" Color="#FFF176"/>
+        <SolidColorBrush x:Key="GreenKey" Color="#A5D6A7"/>
+        <SolidColorBrush x:Key="BlueKey" Color="#90CAF9"/>
+        <SolidColorBrush x:Key="PurpleKey" Color="#CE93D8"/>
+        <SolidColorBrush x:Key="GrayKey" Color="#BDBDBD"/>
+        <SolidColorBrush x:Key="OrangeKey" Color="#FFCC80"/>
+    </Window.Resources>
+    <DockPanel Background="#F5F5F5">
+        <Grid DockPanel.Dock="Top" Background="White" Margin="8,6,8,4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <StackPanel Grid.Column="0" Grid.Row="0" Grid.RowSpan="2"
+                        Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,20,0">
+                <TextBlock Text="Speed: " FontSize="14" VerticalAlignment="Center"/>
+                <TextBlock x:Name="SpeedTextBlock" Text="0" FontSize="14"
+                           FontWeight="Bold" VerticalAlignment="Center"/>
+                <TextBlock Text=" chars/min" FontSize="14" VerticalAlignment="Center" Margin="0,0,20,0"/>
+                <TextBlock Text="Fails: " FontSize="14" VerticalAlignment="Center"/>
+                <TextBlock x:Name="FailsTextBlock" Text="0" FontSize="14"
+                           FontWeight="Bold" VerticalAlignment="Center"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2" Grid.Row="0" Orientation="Horizontal"
+                        VerticalAlignment="Center" Margin="0,0,10,0">
+                <TextBlock Text="Difficulty: " FontSize="14" VerticalAlignment="Center"/>
+                <TextBlock x:Name="DifficultyValueText" Text="5" FontSize="14"
+                           FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <Slider x:Name="DifficultySlider" Width="120" Minimum="1" Maximum="10" Value="5"
+                        VerticalAlignment="Center" IsSnapToTickEnabled="True" TickFrequency="1"
+                        ValueChanged="DifficultySlider_ValueChanged"/>
+            </StackPanel>
+            <CheckBox x:Name="CaseSensitiveCheckBox" Grid.Column="3" Grid.Row="0"
+                      Content="Case Sensitive" FontSize="14"
+                      VerticalAlignment="Center" Margin="10,0"/>
+            <Button x:Name="StartButton" Grid.Column="2" Grid.Row="1"
+                    Content="Start" Width="200" Margin="0,4,5,4"
+                    FontSize="13" Click="StartButton_Click"/>
+            <Button x:Name="StopButton" Grid.Column="3" Grid.Row="1" Grid.ColumnSpan="2"
+                    Content="Stop" Width="200" Margin="0,4,0,4"
+                    FontSize="13" IsEnabled="False" Click="StopButton_Click"/>
+        </Grid>
+        <Border DockPanel.Dock="Top" Background="#BBDEFB" Height="45" Margin="8,4">
+            <TextBlock x:Name="TrainingTextBlock" Text="" FontSize="18"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                       FontFamily="Consolas"/>
+        </Border>
+        <StackPanel x:Name="KeyboardPanel" DockPanel.Dock="Top"
+                    Margin="8,4,8,8" HorizontalAlignment="Center">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Content="`" Style="{StaticResource KeyStyle}" Background="{StaticResource PinkKey}"/>
+                <Button Content="1" Style="{StaticResource KeyStyle}" Background="{StaticResource YellowKey}"/>
+                <Button Content="2" Style="{StaticResource KeyStyle}" Background="{StaticResource YellowKey}"/>
+                <Button Content="3" Style="{StaticResource KeyStyle}" Background="{StaticResource GreenKey}"/>
+                <Button Content="4" Style="{StaticResource KeyStyle}" Background="{StaticResource GreenKey}"/>
+                <Button Content="5" Style="{StaticResource KeyStyle}" Background="{StaticResource BlueKey}"/>
+                <Button Content="6" Style="{StaticResource KeyStyle}" Background="{StaticResource PurpleKey}"/>
+                <Button Content="7" Style="{StaticResource KeyStyle}" Background="{StaticResource PurpleKey}"/>
+                <Button Content="8" Style="{StaticResource KeyStyle}" Background="{StaticResource YellowKey}"/>
+                <Button Content="9" Style="{StaticResource KeyStyle}" Background="{StaticResource PinkKey}"/>
+                <Button Content="0" Style="{StaticResource KeyStyle}" Background="{StaticResource GreenKey}"/>
+                <Button Content="-" Style="{StaticResource KeyStyle}" Background="{StaticResource GreenKey}"/>
+                <Button Content="=" Style="{StaticResource KeyStyle}" Background="{StaticResource GreenKey}"/>
+                <Button Content="Backspace" Style="{StaticResource WideKeyStyle}" Width="90" Background="{StaticResource GrayKey}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Content="Tab" Style="{StaticResource WideKeyStyle}" Width="78" Background="{StaticResource GrayKey}"/>
+                <Button Content="q" Style="{StaticResource KeyStyle}" Background="{StaticResource PinkKey}"/>
+                <Button Content="w" Style="{StaticResource KeyStyle}" Background="{StaticResource YellowKey}"/>
+                <Button Content="e" Style="{StaticResource KeyStyle}" Background="{StaticResource GreenKey}"/>
+                <Button Content="r" Style="{StaticResource KeyStyle}" Background="{StaticResource BlueKey}"/>
+                <Button Content="t" Style="{StaticResource KeyStyle}" Background="{StaticResource BlueKey}"/>
+                <Button Content="y" Style="{StaticResource KeyStyle}" Background="{StaticResource PurpleKey}"/>
+                <Button Content="u" Style="{StaticResource KeyStyle}" Background="{StaticResource PurpleKey}"/>
+                <Button Content="i" Style="{StaticResource KeyStyle}" Background="{StaticResource PinkKey}"/>
+                <Button Content="o" Style="{StaticResource KeyStyle}" Background="{StaticResource GreenKey}"/>
+                <Button Content="p" Style="{StaticResource KeyStyle}" Background="{StaticResource GreenKey}"/>
+                <Button Content="[" Style="{StaticResource KeyStyle}" Background="{StaticResource GreenKey}"/>
+                <Button Content="]" Style="{StaticResource KeyStyle}" Background="{StaticResource GreenKey}"/>
+                <Button Content="\" Style="{StaticResource WideKeyStyle}" Width="67" Background="{StaticResource GreenKey}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Content="Caps Lock" Style="{StaticResource WideKeyStyle}" Width="100" Background="{StaticResource GrayKey}"/>
+                <Button Content="a" Style="{StaticResource KeyStyle}" Background="{StaticResource PinkKey}"/>
+                <Button Content="s" Style="{StaticResource KeyStyle}" Background="{StaticResource YellowKey}"/>
+                <Button Content="d" Style="{StaticResource KeyStyle}" Background="{StaticResource GreenKey}"/>
+                <Button Content="f" Style="{StaticResource KeyStyle}" Background="{StaticResource BlueKey}"/>
+                <Button Content="g" Style="{StaticResource KeyStyle}" Background="{StaticResource BlueKey}"/>
+                <Button Content="h" Style="{StaticResource KeyStyle}" Background="{StaticResource PurpleKey}"/>
+                <Button Content="j" Style="{StaticResource KeyStyle}" Background="{StaticResource PurpleKey}"/>
+                <Button Content="k" Style="{StaticResource KeyStyle}" Background="{StaticResource PinkKey}"/>
+                <Button Content="l" Style="{StaticResource KeyStyle}" Background="{StaticResource GreenKey}"/>
+                <Button Content=";" Style="{StaticResource KeyStyle}" Background="{StaticResource GreenKey}"/>
+                <Button Content="'" Style="{StaticResource KeyStyle}" Background="{StaticResource GreenKey}"/>
+                <Button Content="Enter" Style="{StaticResource WideKeyStyle}" Width="100" Background="{StaticResource GrayKey}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Content="Shift" Style="{StaticResource WideKeyStyle}" Width="130" Background="{StaticResource GrayKey}"/>
+                <Button Content="z" Style="{StaticResource KeyStyle}" Background="{StaticResource PinkKey}"/>
+                <Button Content="x" Style="{StaticResource KeyStyle}" Background="{StaticResource YellowKey}"/>
+                <Button Content="c" Style="{StaticResource KeyStyle}" Background="{StaticResource GreenKey}"/>
+                <Button Content="v" Style="{StaticResource KeyStyle}" Background="{StaticResource BlueKey}"/>
+                <Button Content="b" Style="{StaticResource KeyStyle}" Background="{StaticResource BlueKey}"/>
+                <Button Content="n" Style="{StaticResource KeyStyle}" Background="{StaticResource PurpleKey}"/>
+                <Button Content="m" Style="{StaticResource KeyStyle}" Background="{StaticResource PurpleKey}"/>
+                <Button Content="," Style="{StaticResource KeyStyle}" Background="{StaticResource PinkKey}"/>
+                <Button Content="." Style="{StaticResource KeyStyle}" Background="{StaticResource YellowKey}"/>
+                <Button Content="/" Style="{StaticResource KeyStyle}" Background="{StaticResource GreenKey}"/>
+                <Button Content="Shift" Style="{StaticResource WideKeyStyle}" Width="130" Background="{StaticResource GrayKey}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Content="Ctrl" Style="{StaticResource WideKeyStyle}" Width="78" Background="{StaticResource GrayKey}"/>
+                <Button Content="Win" Style="{StaticResource WideKeyStyle}" Width="78" Background="{StaticResource GrayKey}"/>
+                <Button Content="Alt" Style="{StaticResource WideKeyStyle}" Width="78" Background="{StaticResource GrayKey}"/>
+                <Button Content="Space" Style="{StaticResource WideKeyStyle}" Width="370" Background="{StaticResource OrangeKey}"/>
+                <Button Content="Alt" Style="{StaticResource WideKeyStyle}" Width="78" Background="{StaticResource GrayKey}"/>
+                <Button Content="Win" Style="{StaticResource WideKeyStyle}" Width="78" Background="{StaticResource GrayKey}"/>
+                <Button Content="Ctrl" Style="{StaticResource WideKeyStyle}" Width="78" Background="{StaticResource GrayKey}"/>
+            </StackPanel>
+        </StackPanel>
+    </DockPanel>
+</Window>
